@@ -126,6 +126,21 @@ async def join_group(
 
 
 @router.get(
+    "/{group_id}/members/me",
+    status_code=status.HTTP_200_OK,
+    response_model_by_alias=False,
+)
+async def get_my_member(
+    group_id: str,
+    member: CurrentMember,
+) -> ApiResponse[MemberSchema]:
+    """查看自己在群内的成员信息。需要群成员身份。"""
+    group = await require_group_or_404(group_id)
+    ensure_group_member(member, group)
+    return ApiResponse[MemberSchema](data=MemberSchema.from_member(member))
+
+
+@router.get(
     "/{group_id}/members/{member_id}",
     status_code=status.HTTP_200_OK,
     response_model_by_alias=False,
