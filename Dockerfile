@@ -1,0 +1,23 @@
+FROM modelscope-registry.cn-beijing.cr.aliyuncs.com/modelscope-repo/python:3.12
+WORKDIR /home/user/app
+
+# 安装 Node.js
+RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+    apt-get install -y nodejs && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY ./ /home/user/app
+
+# 安装前端依赖
+WORKDIR /home/user/app/frontend
+RUN npm install
+
+# 构建 Vue 前端，生成 frontend/dist
+RUN npm run build
+
+# 安装 Python 后端依赖
+WORKDIR /home/user/app/backend
+RUN pip install -r "requirements.txt"
+
+ENTRYPOINT ["python", "-u", "main.py"]

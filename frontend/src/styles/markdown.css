@@ -1,0 +1,320 @@
+/** 消息气泡内的 Markdown、代码、公式、Mermaid 与内嵌 HTML 样式。 */
+
+.md-body {
+    font-family: var(--font-markdown);
+    font-size: var(--font-size-base);
+    line-height: 1.72;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.md-block {
+    position: relative;
+}
+
+.md-body > *:first-child,
+.md-block > *:first-child {
+    margin-top: 0;
+}
+
+.md-body > *:last-child,
+.md-block > *:last-child {
+    margin-bottom: 0;
+}
+
+.md-body p,
+.md-block p {
+    margin: 0 0 0.68em;
+}
+
+.md-body h1,
+.md-body h2,
+.md-body h3,
+.md-body h4,
+.md-body h5,
+.md-body h6 {
+    margin: 1.1em 0 0.5em;
+    line-height: 1.35;
+    font-weight: 700;
+}
+
+.md-body h1 { font-size: 1.45em; }
+.md-body h2 { font-size: 1.28em; }
+.md-body h3 { font-size: 1.14em; }
+.md-body h4 { font-size: 1.04em; }
+
+.md-body ul,
+.md-body ol {
+    margin: 0.2em 0 0.75em;
+    padding-left: 1.5em;
+}
+
+.md-body li { margin: 0.18em 0; }
+
+.md-body blockquote {
+    margin: 0.5em 0 0.8em;
+    padding: 0.35em 0.9em;
+    border-left: 3px solid color-mix(in srgb, var(--accent) 52%, var(--border));
+    border-radius: 0 8px 8px 0;
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+    color: var(--text-secondary);
+}
+
+.md-body hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.1em 0;
+}
+
+.md-body a {
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.md-body a:hover {
+    border-bottom-color: var(--accent);
+}
+
+.md-body table {
+    border-collapse: collapse;
+    margin: 0.6em 0 0.9em;
+    max-width: 100%;
+    display: block;
+    overflow-x: auto;
+}
+
+.md-body th,
+.md-body td {
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    text-align: left;
+}
+
+.md-body th {
+    background: var(--bg-subtle);
+    font-weight: 600;
+}
+
+.md-body code {
+    font-family: var(--font-code);
+    font-size: 0.88em;
+    padding: 0.16em 0.42em;
+    border-radius: 5px;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+}
+
+.md-body pre {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    background: var(--code-bg);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    line-height: 1.6;
+}
+
+.md-body pre code {
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-size: 0.86em;
+    white-space: pre;
+}
+
+.code-block {
+    margin: 0.55em 0 0.85em;
+    border: 1px solid var(--code-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--code-bg);
+}
+
+.code-block-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 12px;
+    background: var(--code-header-bg);
+    border-bottom: 1px solid var(--code-border);
+    font-size: 0.76em;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.code-block-copy {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    color: var(--text-secondary);
+    background: var(--bg-surface);
+    font-size: 0.9em;
+    text-transform: none;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.code-block-copy:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.md-plain-text {
+    white-space: pre-wrap;
+}
+
+.md-body .mermaid-wrap {
+    margin: 0.6em 0 0.9em;
+    border: 1px solid var(--code-border);
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    overflow: hidden;
+    text-align: left;
+}
+
+.mermaid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 10px;
+    background: var(--code-header-bg);
+    border-bottom: 1px solid var(--code-border);
+    color: var(--text-muted);
+    font-size: 0.76em;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.mermaid-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mermaid-copy,
+.mermaid-toggle {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    color: var(--text-secondary);
+    background: var(--bg-surface);
+    font-size: 0.9em;
+    text-transform: none;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.mermaid-copy:hover,
+.mermaid-toggle:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.mermaid-image-pane {
+    padding: 12px;
+    overflow: auto;
+    text-align: center;
+}
+
+.mermaid-code-pane {
+    display: none;
+    margin: 0;
+    padding: 12px;
+    overflow: auto;
+    border-radius: 0;
+    border: none;
+    background: var(--code-bg);
+}
+
+.mermaid-wrap[data-view="code"] .mermaid-image-pane {
+    display: none;
+}
+
+.mermaid-wrap[data-view="code"] .mermaid-code-pane {
+    display: block;
+}
+
+.md-body .mermaid-wrap svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.mermaid-error {
+    color: var(--danger);
+    font-size: 0.85em;
+    padding: 8px;
+}
+
+.md-html-frame {
+    width: 100%;
+    min-height: 120px;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    margin: 0.4em 0;
+    resize: vertical;
+}
+
+.md-body img {
+    max-width: 100%;
+    border-radius: var(--radius-sm);
+}
+
+.md-body .katex-display {
+    margin: 0.7em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0;
+}
+
+.md-body .katex {
+    font-size: 1.02em;
+}
+
+.hljs-comment,
+.hljs-quote { color: #7b8b80; font-style: italic; }
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal { color: #b45cc6; }
+.hljs-string,
+.hljs-doctag,
+.hljs-regexp { color: #2f9e63; }
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name { color: #d97706; }
+.hljs-title,
+.hljs-section,
+.hljs-function .hljs-title { color: #2b6cb0; }
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-template-variable { color: #b7791f; }
+.hljs-type,
+.hljs-class .hljs-title { color: #0e7490; }
+.hljs-tag,
+.hljs-name { color: #c53030; }
+.hljs-meta { color: #6b7280; }
+.hljs-operator { color: #c53030; }
+
+[data-resolved-theme="dark"] .hljs-comment,
+[data-resolved-theme="dark"] .hljs-quote { color: #7f9487; }
+[data-resolved-theme="dark"] .hljs-keyword,
+[data-resolved-theme="dark"] .hljs-selector-tag,
+[data-resolved-theme="dark"] .hljs-literal { color: #d6a4ff; }
+[data-resolved-theme="dark"] .hljs-string,
+[data-resolved-theme="dark"] .hljs-doctag,
+[data-resolved-theme="dark"] .hljs-regexp { color: #7ee2a8; }
+[data-resolved-theme="dark"] .hljs-number,
+[data-resolved-theme="dark"] .hljs-built_in,
+[data-resolved-theme="dark"] .hljs-builtin-name { color: #f6c177; }
+[data-resolved-theme="dark"] .hljs-title,
+[data-resolved-theme="dark"] .hljs-section,
+[data-resolved-theme="dark"] .hljs-function .hljs-title { color: #7cc4ff; }
+[data-resolved-theme="dark"] .hljs-attr,
+[data-resolved-theme="dark"] .hljs-attribute,
+[data-resolved-theme="dark"] .hljs-variable,
+[data-resolved-theme="dark"] .hljs-template-variable { color: #f0b86e; }
+[data-resolved-theme="dark"] .hljs-type,
+[data-resolved-theme="dark"] .hljs-class .hljs-title { color: #67e8f9; }
+[data-resolved-theme="dark"] .hljs-tag,
+[data-resolved-theme="dark"] .hljs-name { color: #ff8a8a; }
+[data-resolved-theme="dark"] .hljs-operator { color: #ff9b9b; }
